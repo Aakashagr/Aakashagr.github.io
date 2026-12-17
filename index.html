@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aakash Agrawal — Neuroscience of reading, AI, and tools for learning</title>
+<meta name="description" content="Aakash Agrawal, PhD: research scientist and entrepreneur working on how the brain learns to read, deep network models of reading, and tools that help children read. Founder of VibeMyExpt and AlphaKhoj.">
+<meta property="og:title" content="Aakash Agrawal">
+<meta property="og:description" content="Neuroscience of reading, deep network models of the brain, and tools that help children read.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aakashagr.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aakashagr.github.io/">
+<meta name="author" content="Aakash Agrawal">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aakash Agrawal",
+  "honorificSuffix": "PhD",
+  "url": "https://aakashagr.github.io/",
+  "jobTitle": "Research Scientist and Entrepreneur",
+  "description": "Neuroscientist and AI researcher studying how the brain learns to read. Founder of VibeMyExpt and AlphaKhoj.",
+  "email": "mailto:aakash@alum.iisc.ac.in",
+  "worksFor": [
+    { "@type": "Organization", "name": "VibeMyExpt", "url": "https://vibemyexpt.com/" },
+    { "@type": "Organization", "name": "AlphaKhoj", "url": "https://alphakhoj.com/" },
+    { "@type": "Organization", "name": "EkStep Foundation" }
+  ],
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Indian Institute of Science, Bengaluru" },
+    { "@type": "CollegeOrUniversity", "name": "National Institute of Technology, Hamirpur" },
+    { "@type": "Organization", "name": "NeuroSpin, CEA" }
+  ],
+  "knowsAbout": ["Cognitive neuroscience", "Visual word recognition", "Reading", "Dyslexia", "Deep neural networks", "Computational modelling", "fMRI", "MEG", "Behavioural experiments", "Learning science", "Science communication"],
+  "sameAs": [
+    "https://www.linkedin.com/in/aakashagr/",
+    "https://scholar.google.co.in/citations?user=JPlqkVkAAAAJ",
+    "https://github.com/Aakashagr",
+    "https://vibemyexpt.com/",
+    "https://alphakhoj.com/"
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #1c1d1f;
+    --muted: #5d6066;
+    --faint: #8a8d93;
+    --rule: #e6e3dc;
+    --accent: #1f5f8b;
+    --accent-soft: #e8f0f6;
+    --serif: "Iowan Old Style", "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517;
+      --surface: #1b1c1f;
+      --ink: #e8e6e1;
+      --muted: #a4a7ad;
+      --faint: #7d8087;
+      --rule: #2c2e32;
+      --accent: #7fb6dc;
+      --accent-soft: #1d2a34;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(160%) blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; gap: 1rem; }
+  .brand { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 640px) { nav ul { gap: 0.9rem; } nav li.opt { display: none; } }
+  @media (max-width: 480px) { .brand { display: none; } header.top .wrap { justify-content: center; } }
+
+  .hero { padding: 4.5rem 0 3rem; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2.3rem, 6vw, 3.2rem); line-height: 1.1; letter-spacing: -0.01em;
+    margin: 0 0 0.6rem;
+  }
+  .hero .role { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.6rem; }
+  .hero p.lede { font-size: 1.15rem; margin: 0 0 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; padding: 0; list-style: none; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.4rem 0.85rem; border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--surface); color: var(--ink); text-decoration: none; font-size: 0.92rem;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .links svg { width: 1rem; height: 1rem; flex: none; }
+
+  section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
+  h2 {
+    font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.25;
+    margin: 0 0 1.4rem;
+  }
+  h3 { font-size: 1.05rem; margin: 0 0 0.3rem; line-height: 1.4; }
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 1.15rem 1.2rem 1.05rem; display: flex; flex-direction: column;
+  }
+  .card .when { color: var(--faint); font-size: 0.82rem; margin-bottom: 0.35rem; }
+  .card p { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.8rem; flex: 1; }
+  .card a.more { font-size: 0.9rem; }
+
+  .theme { margin-bottom: 1.6rem; }
+  .theme:last-child { margin-bottom: 0; }
+  .theme p { margin: 0; color: var(--muted); }
+  .theme .refs { font-size: 0.88rem; color: var(--faint); margin-top: 0.35rem; }
+
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  ol.pubs li { padding: 1rem 0; border-bottom: 1px dashed var(--rule); }
+  ol.pubs li:first-child { padding-top: 0; }
+  ol.pubs li:last-child { border-bottom: 0; }
+  .pub-title { font-weight: 600; display: block; margin-bottom: 0.2rem; line-height: 1.45; }
+  .pub-meta { color: var(--muted); font-size: 0.93rem; }
+  .pub-meta b { color: var(--ink); font-weight: 600; }
+  .pub-links { font-size: 0.88rem; margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem;
+    padding: 0.7rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline .when { color: var(--faint); font-size: 0.9rem; padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
+  .timeline .what { font-size: 0.98rem; }
+  .timeline .what span { color: var(--muted); }
+  .timeline .what small { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+  @media (max-width: 560px) {
+    .timeline li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  ul.plain { margin: 0; padding-left: 1.1rem; }
+  ul.plain li { margin-bottom: 0.45rem; }
+  ul.plain li::marker { color: var(--faint); }
+  ul.more-pubs li { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.7rem; }
+  ul.more-pubs b { color: var(--ink); font-weight: 600; }
+  ul.plain li small { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.1rem; }
+  dl.service { margin: 0; display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem 1rem; }
+  dl.service dt { font-weight: 600; font-size: 0.95rem; }
+  dl.service dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 560px) { dl.service { grid-template-columns: 1fr; gap: 0.15rem; } dl.service dd { margin-bottom: 0.8rem; } }
+  .yr { color: var(--faint); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+  .callout {
+    background: var(--accent-soft); border-radius: 10px; padding: 1.2rem 1.3rem;
+  }
+  .callout p:last-child { margin: 0; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .jw { display: inline-block; white-space: nowrap; }
+  .jl { display: inline-block; }
+  .jl.moving { color: var(--accent); }
+  .why { font-size: 0.92rem; margin: -0.3rem 0 1.2rem; }
+  .why a { color: var(--muted); }
+  .why a:hover { color: var(--accent); }
+
+  .press { padding: 0 0 2.75rem; border-top: 0; }
+  .press-label {
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--faint); margin: 0 0 0.9rem;
+  }
+  .press-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .press-grid a {
+    display: block; height: 100%; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+    border-radius: 8px; padding: 0.85rem 1rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .press-grid a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .press-grid a { transition: none; } .press-grid a:hover { transform: none; } }
+  .press-grid .src { display: block; font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.25rem; }
+  .press-grid .txt { display: block; font-size: 0.93rem; line-height: 1.45; color: var(--muted); }
+
+  .comics { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  @media (max-width: 400px) { .comics { gap: 0.7rem; } .comic .cd { font-size: 0.8rem; } }
+  .comic { display: flex; flex-direction: column; }
+  .comic > a {
+    display: block; border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--ink);
+    border: 1px solid var(--rule); background: var(--surface);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .comic > a:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgb(0 0 0 / 0.12); }
+  .comic > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .comic > a { transition: none; } .comic > a:hover { transform: none; } }
+  .comic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; background: var(--rule); }
+  .comic .ct { display: block; padding: 0.6rem 0.75rem 0.1rem; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+  .comic .cd { display: block; padding: 0 0.75rem 0.7rem; font-size: 0.83rem; color: var(--muted); line-height: 1.4; }
+  .comic .cb { font-size: 0.8rem; color: var(--faint); margin-top: 0.45rem; line-height: 1.4; }
+
+  #comic-viewer {
+    border: 0; padding: 0; background: var(--bg); color: var(--ink);
+    width: min(96vw, 60rem); max-height: 94vh; border-radius: 12px;
+    display: none; flex-direction: column;
+  }
+  #comic-viewer[open] { display: flex; }
+  #comic-viewer::backdrop { background: rgb(10 12 16 / 0.78); }
+  .cv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 0.9rem 1.1rem 0.6rem; }
+  .cv-head h3 { margin: 0; font-family: var(--serif); font-size: 1.2rem; }
+  .cv-count { color: var(--faint); font-size: 0.85rem; }
+  .cv-close { all: unset; cursor: pointer; font-size: 1.2rem; line-height: 1; padding: 0.35rem 0.5rem; border-radius: 6px; color: var(--muted); }
+  .cv-close:hover, .cv-close:focus-visible { background: var(--rule); color: var(--ink); }
+  .cv-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 3rem; }
+  .cv-stage img { max-width: 100%; max-height: calc(94vh - 8.5rem); object-fit: contain; border-radius: 6px; }
+  .cv-nav {
+    all: unset; cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 2.4rem; height: 2.4rem; border-radius: 50%; text-align: center; line-height: 2.3rem; font-size: 1.6rem;
+    background: var(--surface); border: 1px solid var(--rule); color: var(--ink);
+  }
+  .cv-nav:hover, .cv-nav:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .cv-nav[disabled] { opacity: 0.3; cursor: default; }
+  .cv-nav[hidden] { display: none; }
+  #cv-prev { left: 0.5rem; } #cv-next { right: 0.5rem; }
+  .cv-foot { padding: 0.6rem 1.1rem 0.9rem; font-size: 0.88rem; color: var(--muted); min-height: 1rem; }
+  @media (max-width: 560px) { .cv-stage { padding: 0 0.4rem; } .cv-nav { top: auto; bottom: -0.2rem; transform: none; } .cv-stage { padding-bottom: 2.8rem; } }
+
+  footer { padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--rule); color: var(--faint); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Aakash Agrawal</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#comics">Comics</a></li>
+        <li><a href="#publications">Papers</a></li>
+        <li class="opt"><a href="#talks">Talks</a></li>
+        <li class="opt"><a href="#experience">Experience</a></li>
+        <li class="opt"><a href="#service">Service</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="border-top:0" aria-labelledby="name">
+    <h1 id="name" data-jumble>Aakash Agrawal, PhD</h1>
+    <p class="role">Research scientist &amp; entrepreneur · Bengaluru, India</p>
+    <p class="lede" data-jumble>I study how the brain learns to read, and I build tools that put that science to work.</p>
+    <p class="why" hidden><a href="#jumbled">Read that before it unscrambled? Here's why you can →</a></p>
+    <p>For over ten years my research has combined brain imaging, behavioural experiments and deep neural networks to work out how we recognise written words. Today I'm turning those insights into practice: a platform that makes behavioural research easier to run, and apps and programmes that help children learn to read.</p>
+    <ul class="links" aria-label="Profiles">
+      <li><a href="mailto:aakash@alum.iisc.ac.in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+      <li><a href="https://scholar.google.co.in/citations?user=JPlqkVkAAAAJ&amp;hl=en">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 11.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.3"/></svg>Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/aakashagr/">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.46h-4v-5.73c0-1.37-.02-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03v5.83h-4z"/></svg>LinkedIn</a></li>
+      <li><a href="https://github.com/Aakashagr">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+    </ul>
+  </section>
+
+  <section class="press" aria-labelledby="press-h">
+    <h2 id="press-h" class="press-label">In the press &amp; on stage</h2>
+    <ul class="press-grid">
+      <li><a href="https://elifesciences.org/digests/54846/in-other-words">
+        <span class="src">eLife Digest</span>
+        <span class="txt">Why we can still read words when their letters are jumbled</span></a></li>
+      <li><a href="https://researchmatters.in/news/iisc-scientists-show-how-reading-changes-way-we-see-words">
+        <span class="src">Research Matters</span>
+        <span class="txt">How learning to read changes the way we see words</span></a></li>
+      <li><a href="https://www.deccanherald.com/science-and-environment/science-behind-fluent-reading-1145766.html">
+        <span class="src">Deccan Herald</span>
+        <span class="txt">How letter-pair processing predicts children's reading fluency</span></a></li>
+      <li><a href="http://algonauts.csail.mit.edu/videos/3090_Algonauts_Project_Challenge_Challenge_Winners_Invited_Talks-010.mp4">
+        <span class="src">MIT · Algonauts Challenge 2019</span>
+        <span class="txt">Winning talk: 1st in MEG and 2nd in fMRI at predicting human brain activity</span></a></li>
+      <li><a href="https://luma.com/646kqllz">
+        <span class="src">Lossfunk · 2026</span>
+        <span class="txt">"How can you RAED 7H15?", a talk on reading brains and neural networks</span></a></li>
+    </ul>
+  </section>
+
+  <section id="now" aria-labelledby="now-h">
+    <h2 id="now-h">What I'm working on</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="when">Founder · 2026 –</div>
+        <h3>VibeMyExpt</h3>
+        <p>An end-to-end platform for behavioural experiments: build, host, recruit participants and pay them, all in one place. It includes AI-assisted experiment building, built-in analysis, classroom tools for educators and an open-science section.</p>
+        <a class="more" href="https://vibemyexpt.com/">vibemyexpt.com →</a>
+      </article>
+      <article class="card">
+        <div class="when">Founder · 2024 –</div>
+        <h3>AlphaKhoj</h3>
+        <p>Gamified apps that turn findings from cognitive neuroscience into better literacy and numeracy for the next billion readers. Supported by an Emergent Ventures grant from the Mercatus Center.</p>
+        <a class="more" href="https://alphakhoj.com/">alphakhoj.com →</a>
+      </article>
+      <article class="card">
+        <div class="when">Learning Scientist · 2024 –</div>
+        <h3>EkStep Foundation</h3>
+        <p>The AXL programme, which works on foundational literacy and numeracy for children in Indian government schools.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="research" aria-labelledby="research-h">
+    <h2 id="research-h">Research</h2>
+    <p class="muted">Reading is a recent cultural invention, so the brain has to repurpose visual machinery that evolved for recognising objects. My work asks how that happens, and what it means for children learning to read.</p>
+
+    <div class="theme" id="jumbled">
+      <h3>A compositional code for letters and words</h3>
+      <p>During my PhD at IISc I showed that neurons in high-level visual cortex represent a word as a combination of its letters. That simple code explains why jumbled words remain readable, and reading experience makes it more compositional.</p>
+      <div class="refs">eLife 2020 · Psychological Science 2019</div>
+    </div>
+
+    <div class="theme">
+      <h3>Deep networks as models of the reading brain</h3>
+      <p>At NeuroSpin (CEA, Paris), with Stanislas Dehaene, I trained convolutional networks to read and then took them apart to see how they work. They developed a compositional letter code much like the one found in the brain. Alongside the models, I recorded 7T fMRI and MEG in people and analysed electrophysiology in monkeys to decode the circuits behind word recognition.</p>
+      <div class="refs">PNAS 2021 · Science Advances 2023 · PLOS Computational Biology 2024 · PNAS 2025 · 1st in MEG and 2nd in fMRI, Algonauts Challenge 2019</div>
+    </div>
+
+    <div class="theme">
+      <h3>From the lab to the classroom</h3>
+      <p>How well children process letter pairs predicts how fluently they read. With The Promise Foundation I built ALFA, a tool that extracts corpus statistics from children's books in Indian languages, as part of a protocol for building corpora of child-directed print in understudied languages. That work now feeds directly into AlphaKhoj and EkStep's literacy programmes.</p>
+      <div class="refs">Journal of Experimental Psychology: General 2022 · Behavior Research Methods 2024</div>
+    </div>
+
+    <p class="muted" style="margin-top:1.6rem;font-size:0.93rem"><b style="color:var(--ink);font-weight:600">Methods:</b> fMRI (including 7T), MEG, eye tracking, monkey electrophysiology, behavioural experiments, deep neural networks and computational modelling, in Python, PyTorch, TensorFlow and MATLAB.</p>
+  </section>
+
+  <section id="comics" aria-labelledby="comics-h">
+    <h2 id="comics-h">Science comics</h2>
+    <p class="muted">I turn research papers, mine and others', into short comics so anyone can follow the science. Tap one to read it.</p>
+    <ul class="comics" id="comic-grid">
+      <li class="comic"><a href="comics/letter-commute/1.webp" data-open-comic="letter-commute" data-panels="7">
+        <img src="comics/letter-commute/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">The Great Letter Commute</span>
+        <span class="cd">How the brain keeps FORM and FROM apart while your eyes jump around · 7 panels</span></a>
+        <div class="cb">Based on <a href="https://doi.org/10.1073/pnas.2507291122">Agrawal &amp; Dehaene, <i>PNAS</i> 2025</a></div></li>
+      <li class="comic"><a href="comics/reading-brain/1.webp" data-open-comic="reading-brain" data-panels="6">
+        <img src="comics/reading-brain/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">The brain's reading renovation</span>
+        <span class="cd">How learning to read builds a new reading area, the Visual Word Form Area · 6 panels</span></a></li>
+      <li class="comic"><a href="comics/lexi/1.webp" data-open-comic="lexi" data-panels="9">
+        <img src="comics/lexi/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Lexi's brain team</span>
+        <span class="cd">Dyslexia isn't one thing: a tour of its different types · 9 panels</span></a></li>
+      <li class="comic"><a href="comics/picky-neurons/1.webp" data-open-comic="picky-neurons" data-panels="1">
+        <img src="comics/picky-neurons/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Why some neurons are picky</span>
+        <span class="cd">Neurons that are selective for one thing tend to be selective for everything</span></a>
+        <div class="cb">Based on <a href="https://doi.org/10.1152/jn.01151.2015">Zhivago &amp; Arun, <i>J. Neurophysiology</i> 2016</a></div></li>
+      <li class="comic"><a href="comics/visual-search/1.webp" data-open-comic="visual-search" data-panels="1">
+        <img src="comics/visual-search/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Measuring similarity without asking</span>
+        <span class="cd">How visual search time reveals what the brain finds similar</span></a>
+        <div class="cb">Based on <a href="https://doi.org/10.1016/j.visres.2012.04.005">Arun, <i>Vision Research</i> 2012</a></div></li>
+      <li class="comic"><a href="comics/bouba-kiki/1.webp" data-open-comic="bouba-kiki" data-panels="1">
+        <img src="comics/bouba-kiki/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Labubu or Labuki?</span>
+        <span class="cd">The Bouba-Kiki effect, and why a name can set the wrong expectation</span></a>
+        <div class="cb">Based on <a href="https://doi.org/10.31234/osf.io/3zevt">Passi &amp; Arun, <i>PsyArXiv</i> 2024</a></div></li>
+      <li class="comic"><a href="comics/gaze-memory/1.webp" data-open-comic="gaze-memory" data-panels="1">
+        <img src="comics/gaze-memory/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Why your gaze lingers</span>
+        <span class="cd">We look longer at what we will remember, not at what is hard to see</span></a></li>
+      <li class="comic"><a href="comics/face-blindness/1.webp" data-open-comic="face-blindness" data-panels="1">
+        <img src="comics/face-blindness/cover.webp" alt="" loading="lazy" width="560" height="700">
+        <span class="ct">Face blindness</span>
+        <span class="cd">What prosopagnosia is, and how people cope with it</span></a></li>
+    </ul>
+  </section>
+
+  <dialog id="comic-viewer" aria-labelledby="cv-title">
+    <div class="cv-head">
+      <div>
+        <h3 id="cv-title"></h3>
+        <div class="cv-count" id="cv-count" aria-live="polite"></div>
+      </div>
+      <button type="button" class="cv-close" id="cv-close" aria-label="Close comic">✕</button>
+    </div>
+    <div class="cv-stage">
+      <button type="button" class="cv-nav" id="cv-prev" aria-label="Previous panel">‹</button>
+      <img id="cv-img" alt="">
+      <button type="button" class="cv-nav" id="cv-next" aria-label="Next panel">›</button>
+    </div>
+    <div class="cv-foot" id="cv-foot"></div>
+  </dialog>
+
+  <section id="publications" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Selected publications</h2>
+    <ol class="pubs">
+      <li>
+        <span class="pub-title">From retinotopic to ordinal coding: Dissecting the cortical stages of visual word recognition</span>
+        <div class="pub-meta"><b>Agrawal, A.</b> &amp; Dehaene, S. · <i>PNAS</i> · 2025</div>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1073/pnas.2507291122">Paper</a>
+          <a href="#comics" data-open-comic="letter-commute">Comic version</a>
+        </div>
+      </li>
+      <li>
+        <span class="pub-title">Cracking the neural code for word recognition in convolutional neural networks</span>
+        <div class="pub-meta"><b>Agrawal, A.</b> &amp; Dehaene, S. · <i>PLOS Computational Biology</i> 20(9), e1012430 · 2024</div>
+        <div class="pub-links"><a href="https://doi.org/10.1371/journal.pcbi.1012430">Paper</a></div>
+      </li>
+      <li>
+        <span class="pub-title">Letter processing in upright bigrams predicts reading fluency variations in children</span>
+        <div class="pub-meta"><b>Agrawal, A.</b>, Nag, S., Hari, K.V.S. &amp; Arun, S.P. · <i>Journal of Experimental Psychology: General</i> · 2022</div>
+        <div class="pub-links">
+          <a href="https://psycnet.apa.org/doi/10.1037/xge0001175">Paper</a>
+          <a href="https://www.deccanherald.com/science-and-environment/science-behind-fluent-reading-1145766.html">Plain-language summary</a>
+          <a href="https://osf.io/bvzh5/">Data &amp; code</a>
+        </div>
+      </li>
+      <li>
+        <span class="pub-title">Emergence of a compositional neural code for written words: Recycling of a convolutional neural network for reading</span>
+        <div class="pub-meta">Hannagan, T.*, <b>Agrawal, A.*</b>, Cohen, L. &amp; Dehaene, S. · <i>PNAS</i> 118(46) · 2021 · <span class="muted">*equal contribution</span></div>
+        <div class="pub-links">
+          <a href="https://www.pnas.org/content/118/46/e2104779118.short">Paper</a>
+          <a href="https://github.com/THANNAGA/Origins-of-VWFA">Data &amp; code</a>
+        </div>
+      </li>
+      <li>
+        <span class="pub-title">A compositional neural code in high-level visual cortex can explain jumbled word reading</span>
+        <div class="pub-meta"><b>Agrawal, A.</b>, Hari, K.V.S. &amp; Arun, S.P. · <i>eLife</i> 9, e54846 · 2020</div>
+        <div class="pub-links">
+          <a href="https://elifesciences.org/articles/54846">Paper</a>
+          <a href="https://elifesciences.org/digests/54846/in-other-words">Plain-language summary</a>
+          <a href="https://osf.io/384zw/">Data &amp; code</a>
+        </div>
+      </li>
+      <li>
+        <span class="pub-title">Reading increases the compositionality of visual word representations</span>
+        <div class="pub-meta"><b>Agrawal, A.</b>, Hari, K.V.S. &amp; Arun, S.P. · <i>Psychological Science</i> 30(12), 1707–1723 · 2019</div>
+        <div class="pub-links">
+          <a href="https://doi.org/10.1177/0956797619881134">Paper</a>
+          <a href="https://researchmatters.in/news/iisc-scientists-show-how-reading-changes-way-we-see-words">Plain-language summary</a>
+          <a href="https://osf.io/wytek/">Data &amp; code</a>
+        </div>
+      </li>
+    </ol>
+
+    <h3 style="margin-top:2rem">More papers &amp; preprints</h3>
+    <ul class="plain more-pubs">
+      <li>Nag, S., John, S. &amp; <b>Agrawal, A.</b> NSP-SCD: A corpus construction protocol for child-directed print in understudied languages. <i>Behavior Research Methods</i> <span class="yr">· 2024</span> · <a href="https://doi.org/10.3758/s13428-024-02339-x">Paper</a></li>
+      <li>Zhan, M., Pallier, C., <b>Agrawal, A.</b>, Dehaene, S. &amp; Cohen, L. Does the visual word form area split in bilingual readers? A millimeter-scale 7-T fMRI study. <i>Science Advances</i> 9(14), eadf6140 <span class="yr">· 2023</span> · <a href="https://doi.org/10.1126/sciadv.adf6140">Paper</a></li>
+      <li><b>Agrawal, A.</b> Dissimilarity learning via Siamese network predicts brain imaging data. <i>arXiv</i>:1907.02591 <span class="yr">· 2019</span> · <a href="https://arxiv.org/abs/1907.02591">Preprint</a> <span class="muted">(Algonauts Challenge winning entry)</span></li>
+    </ul>
+    <p style="margin-top:1.4rem"><a href="https://scholar.google.co.in/citations?user=JPlqkVkAAAAJ&amp;hl=en">All publications on Google Scholar →</a></p>
+  </section>
+
+  <section id="talks" aria-labelledby="talks-h">
+    <h2 id="talks-h">Invited talks</h2>
+    <ul class="plain">
+      <li><i>How can you RAED 7H15?</i>, Lossfunk, Bengaluru <span class="yr">· 2026</span> · <a href="https://luma.com/646kqllz">event</a>
+        <small>How the brain and convolutional networks read jumbled letters, and an introduction to VibeMyExpt</small></li>
+      <li><i>Neuroscience of reading</i>, PsyGeeks, BHU <span class="yr">· 2024</span></li>
+      <li><i>Compositionality in visual word recognition</i>, Rank Prize Symposium <span class="yr">· 2023</span></li>
+      <li><i>Distilling the neural code for word recognition</i>, IEEE EMBS lecture, IIT Kharagpur <span class="yr">· 2023</span></li>
+      <li><i>Compositionality of letter shape in word recognition</i>, IEEE Computer Society, IIT Kharagpur <span class="yr">· 2022</span> and IEEE Workshop, IIT Mandi <span class="yr">· 2021</span></li>
+      <li><i>Using deep neural networks to model neural activity</i>, Science Beam webinar <span class="yr">· 2021</span></li>
+      <li><i>Dissimilarity learning via Siamese network predicts brain imaging data</i>, Algonauts Project Workshop, MIT <span class="yr">· 2019</span> ·
+        <a href="http://algonauts.csail.mit.edu/videos/3090_Algonauts_Project_Challenge_Challenge_Winners_Invited_Talks-010.mp4">video</a> ·
+        <a href="https://algonautsproject.com/2019/slides/Algonauts2019_Aakash_Agrawal.pdf">slides</a></li>
+      <li><i>A compositional code of reading</i>, LEAPlab, IISc <span class="yr">· 2019</span></li>
+    </ul>
+    <p class="muted" style="margin-top:1rem;font-size:0.93rem">Conference talks and posters at Vision Sciences Society (2017, 2018, 2020, 2024), Computational Cognitive Neuroscience (2023), the Association of Cognitive Science, India, and BrainModes.</p>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <ul class="timeline">
+      <li><div class="when">2026 – now</div><div class="what">Founder <span>· VibeMyExpt</span></div></li>
+      <li><div class="when">2024 – now</div><div class="what">Learning Scientist <span>· EkStep Foundation</span></div></li>
+      <li><div class="when">2024 – now</div><div class="what">Founder <span>· AlphaKhoj</span></div></li>
+      <li><div class="when">2020 – 2024</div><div class="what">Postdoctoral Researcher <span>· NeuroSpin, CEA, Paris</span><small>Marie Skłodowska-Curie COFUND fellow, working with Prof. Stanislas Dehaene</small></div></li>
+      <li><div class="when">2020 – 2024</div><div class="what">Research Consultant <span>· The Promise Foundation, Bengaluru</span></div></li>
+      <li><div class="when">2020 – 2022</div><div class="what">Lead Teaching Assistant <span>· Neuromatch Academy</span></div></li>
+      <li><div class="when">2020</div><div class="what">Founder-in-Residence <span>· Entrepreneur First</span></div></li>
+      <li><div class="when">2019 – 2020</div><div class="what">Research Associate <span>· Vision Lab, IISc</span><small>Computational models of word processing in peripheral vision</small></div></li>
+      <li><div class="when">2014 – 2019</div><div class="what">PhD &amp; MSc (Engg.), BioEngineering <span>· Indian Institute of Science</span><small>Thesis: <i>Compositionality of letter shape in word recognition</i>, with Prof. S.P. Arun and Prof. K.V.S. Hari</small></div></li>
+      <li><div class="when">2013</div><div class="what">Research Intern <span>· Language Technology Research Center, IIIT Hyderabad</span></div></li>
+      <li><div class="when">2010 – 2014</div><div class="what">B.Tech, Electrical &amp; Electronics Engineering <span>· NIT Hamirpur</span></div></li>
+    </ul>
+  </section>
+
+  <section id="awards" aria-labelledby="awards-h">
+    <h2 id="awards-h">Awards &amp; fellowships</h2>
+    <ul class="plain">
+      <li>Emergent Ventures grant, Mercatus Center <span class="yr">· 2024</span>
+        <small>To translate research insights from cognitive neuroscience into tools for literacy and numeracy</small></li>
+      <li>Institute Medal for the best performance in PhD and MSc (Engg.), IISc <span class="yr">· 2021</span></li>
+      <li>Marie Skłodowska-Curie COFUND Paris Region Fellowship <span class="yr">· 2021</span>
+        <small>EU Horizon 2020 project MINCOP: Mapping and Identifying the Neural Code for Orthographic Processing</small></li>
+      <li>Winner, Algonauts Challenge, MIT <span class="yr">· 2019</span>
+        <small>Models that predict human fMRI and MEG responses: 1st in the MEG track, 2nd in the fMRI track</small></li>
+      <li>DST-AWSAR Best Story Award <span class="yr">· 2019</span>
+        <small>For writing about Indian research for a general audience</small></li>
+      <li>Travel awards: Elsevier/Vision Research (VSS 2020) and DBT (VSS 2018)</li>
+    </ul>
+  </section>
+
+  <section id="service" aria-labelledby="service-h">
+    <h2 id="service-h">Teaching &amp; service</h2>
+    <dl class="service">
+      <dt>Teaching</dt>
+      <dd>Lead Teaching Assistant at Neuromatch Academy (2020, 2021, 2022). Teaching Assistant at IISc for Theoretical and Computational Neuroscience, Mathematical Methods for Bioengineers, Advanced Neurobiology Lab, and Introduction to Neuroscience (2016–2017).</dd>
+      <dt>Mentoring</dt>
+      <dd>Supervised summer research projects of three undergraduate students (2017–2018).</dd>
+      <dt>Reviewing</dt>
+      <dd>NeurIPS workshop on Shared Visual Representations in Human and Machine Intelligence (2019); CVPR workshop on Mutual Benefits of Cognitive and Computer Vision (2018); <i>Sadhana</i> (Springer).</dd>
+      <dt>Organising</dt>
+      <dd>Co-organised the weekly BioEngineering journal club and the Annual BioSystems Science and Engineering Symposium at IISc (2018). Convener of the IISc Kung Fu club (2016–17).</dd>
+      <dt>Workshops</dt>
+      <dd>Brain-Body Interactions: Cognition, Paris (2024); Google France Research Day (2023); EBRAINS workshop on the prefrontal cortex across species, Paris (2023); MNE-Python hackathon, NeuroSpin (2022); Quantitative Systems Biology: Learning and AI, ICTP Trieste (2018); Microsoft Research India summer school on machine learning (2015).</dd>
+    </dl>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <div class="callout">
+      <p>I'm always happy to talk about reading research, behavioural experiments, or how to bring learning science into classrooms, and I'm open to new collaborations and opportunities.</p>
+      <p>Email <a href="mailto:aakash@alum.iisc.ac.in">aakash@alum.iisc.ac.in</a>, or find me on <a href="https://www.linkedin.com/in/aakashagr/">LinkedIn</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Aakash Agrawal</div>
+</footer>
+
+<script>
+(function () {
+  // Cards are plain links to the first panel, so they work without JavaScript;
+  // this upgrades them into the page-through viewer.
+  var grid = document.getElementById('comic-grid');
+  var dlg = document.getElementById('comic-viewer');
+  if (!grid || !dlg || !dlg.showModal) return;
+  var comics = [].map.call(grid.querySelectorAll('[data-open-comic]'), function (a) {
+    var cb = a.parentNode.querySelector('.cb');
+    return {
+      id: a.getAttribute('data-open-comic'),
+      panels: +a.getAttribute('data-panels') || 1,
+      title: a.querySelector('.ct').textContent,
+      basis: cb ? cb.innerHTML : ''
+    };
+  });
+  var img = document.getElementById('cv-img');
+  var title = document.getElementById('cv-title');
+  var count = document.getElementById('cv-count');
+  var foot = document.getElementById('cv-foot');
+  var prev = document.getElementById('cv-prev');
+  var next = document.getElementById('cv-next');
+  var cur = null, page = 1, opener = null;
+
+  function show() {
+    img.src = 'comics/' + cur.id + '/' + page + '.webp';
+    img.alt = cur.title + (cur.panels > 1 ? ', panel ' + page + ' of ' + cur.panels : ', comic');
+    count.textContent = cur.panels > 1 ? 'Panel ' + page + ' of ' + cur.panels : '';
+    prev.hidden = next.hidden = cur.panels < 2;
+    prev.disabled = page === 1;
+    next.disabled = page === cur.panels;
+    if (page < cur.panels) new Image().src = 'comics/' + cur.id + '/' + (page + 1) + '.webp';
+  }
+
+  function open(id, from) {
+    cur = comics.filter(function (c) { return c.id === id; })[0];
+    if (!cur) return;
+    page = 1;
+    opener = from;
+    title.textContent = cur.title;
+    foot.innerHTML = cur.basis;
+    show();
+    dlg.showModal();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open-comic]');
+    if (!t) return;
+    e.preventDefault();
+    open(t.getAttribute('data-open-comic'), t);
+  });
+  prev.addEventListener('click', function () { if (page > 1) { page--; show(); } });
+  next.addEventListener('click', function () { if (page < cur.panels) { page++; show(); } });
+  document.getElementById('cv-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (opener) opener.focus(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') next.click();
+    else if (e.key === 'ArrowLeft') prev.click();
+  });
+  var sx = null;
+  img.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (dx < -40) next.click(); else if (dx > 40) prev.click();
+    sx = null;
+  });
+})();
+
+(function () {
+  var why = document.querySelector('.why');
+  var els = document.querySelectorAll('[data-jumble]');
+  if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Swap a few neighbouring interior letters, keeping the first and last in place:
+  // the kind of jumble people read without effort.
+  function jumble(word) {
+    var n = word.length, idx = [];
+    for (var i = 0; i < n; i++) idx.push(i);
+    var spots = [];
+    for (i = 1; i < n - 2; i++) if (word[i].toLowerCase() !== word[i + 1].toLowerCase()) spots.push(i);
+    var used = {}, swaps = 0, want = Math.max(1, Math.floor((n - 2) / 3));
+    spots.sort(function () { return Math.random() - 0.5; });
+    spots.forEach(function (s) {
+      if (swaps >= want || used[s] || used[s + 1]) return;
+      var t = idx[s]; idx[s] = idx[s + 1]; idx[s + 1] = t;
+      used[s] = used[s + 1] = true;
+      swaps++;
+    });
+    return idx;
+  }
+
+  var words = [];
+  els.forEach(function (el) {
+    var text = el.textContent;
+    var shown = document.createElement('span');
+    shown.setAttribute('aria-hidden', 'true');
+    text.split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { shown.appendChild(document.createTextNode(part)); return; }
+      var m = part.match(/^([A-Za-z]+)(.*)$/);
+      var core = m ? m[1] : '', tail = m ? m[2] : part;
+      var w = document.createElement('span');
+      w.className = 'jw';
+      var letters = core.split('').map(function (ch) {
+        var s = document.createElement('span');
+        s.className = 'jl';
+        s.textContent = ch;
+        return s;
+      });
+      letters.forEach(function (s) { w.appendChild(s); });
+      if (tail) w.appendChild(document.createTextNode(tail));
+      shown.appendChild(w);
+      if (letters.length >= 4) words.push({ w: w, letters: letters, tail: w.lastChild.nodeType === 3 ? w.lastChild : null, perm: jumble(core) });
+    });
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text;
+    el.textContent = '';
+    el.appendChild(sr);
+    el.appendChild(shown);
+  });
+
+  function order(word, seq) {
+    seq.forEach(function (i) { word.w.insertBefore(word.letters[i], word.tail); });
+  }
+
+  // Show scrambled, remember where each letter sits, then restore the real order
+  // and offset every letter back to its scrambled spot (FLIP).
+  words.forEach(function (word) {
+    order(word, word.perm);
+    word.from = word.letters.map(function (s) { return s.getBoundingClientRect().left; });
+  });
+  words.forEach(function (word) {
+    order(word, word.letters.map(function (_, i) { return i; }));
+    word.letters.forEach(function (s, i) {
+      var dx = word.from[i] - s.getBoundingClientRect().left;
+      if (Math.abs(dx) > 0.5) {
+        s.style.transform = 'translateX(' + dx + 'px)';
+        s.classList.add('moving');
+      }
+    });
+  });
+
+  setTimeout(function () {
+    words.forEach(function (word, wi) {
+      setTimeout(function () {
+        word.letters.forEach(function (s) {
+          s.style.transition = 'transform 0.55s cubic-bezier(.2,.7,.2,1), color 0.8s ease';
+          s.style.transform = '';
+          s.classList.remove('moving');
+        });
+      }, wi * 70);
+    });
+    setTimeout(function () {
+      // Snap any letter whose transition was paused (e.g. a background tab) into place.
+      words.forEach(function (word) { word.letters.forEach(function (s) { s.style.transition = 'none'; }); });
+      if (why) why.hidden = false;
+    }, words.length * 70 + 900);
+  }, 1300);
+})();
+</script>
+</body>
+</html>
